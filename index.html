@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Sigue a Más Allá del Boxeo en Facebook, Instagram y TikTok.">
+<title>Más Allá del Boxeo | Redes sociales</title>
+<link rel="icon" href="logo.webp" type="image/webp">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#09090b;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.backdrop,.shade{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.backdrop{background:#09090b url('poster.webp') center/cover no-repeat;overflow:hidden}.backdrop video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.shade{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.48) 35%,rgba(0,0,0,.86) 100%)}main{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(32px,env(safe-area-inset-top)) 24px max(32px,env(safe-area-inset-bottom));isolation:isolate}.content{width:min(100%,400px);text-align:center}.logo{width:clamp(112px,32vw,152px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 30px #e315253d,0 12px 34px #0009;border:1px solid #ffffff30}h1{font-size:clamp(27px,7vw,38px);line-height:1.05;letter-spacing:-.04em;margin:18px 0 10px;font-weight:850;text-wrap:balance;text-shadow:0 3px 20px #000}p{margin:0 0 27px;color:#e7dfd2;font-size:14px;letter-spacing:.11em;text-transform:uppercase}.links{display:grid;gap:12px}.social{display:flex;align-items:center;gap:15px;text-align:left;padding:15px 17px;min-height:68px;border-radius:17px;color:white;text-decoration:none;background:rgba(14,14,17,.72);border:1px solid #ffffff35;box-shadow:0 8px 24px #0004;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);transition:transform .18s,border-color .18s,background .18s}.social:active{transform:scale(.98)}.social:focus-visible,button:focus-visible{outline:2px solid #f2c45c;outline-offset:4px}@media(hover:hover){.social:hover{border-color:#f2c45c;background:#17171be8;transform:translateY(-2px)}}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;flex:none}.mark svg{width:23px;height:23px;fill:currentColor}.fb{background:#1877f2}.ig{background:linear-gradient(135deg,#7348d5,#d53278,#ff9a40)}.tt{background:#080808;border:1px solid #ffffff35}.social strong{flex:1;font-size:17px;font-weight:700}.arrow{color:#eac66a;font-size:22px}.footer{margin-top:25px;display:flex;justify-content:center}.toggle{background:#0006;color:#ddd;border:1px solid #ffffff35;border-radius:30px;padding:9px 15px;font:inherit;font-size:12px;cursor:pointer;min-height:42px}.toggle[hidden]{display:none}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(min-width:700px){.backdrop video{object-fit:contain;background:#09090b}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><video id="bg" muted loop playsinline preload="none" poster="poster.webp" data-src="fondo.mp4"></video></div><div class="shade" aria-hidden="true"></div>
+<main><section class="content" aria-label="Más Allá del Boxeo">
+<img class="logo" src="logo.webp" width="512" height="512" alt="Logo de Más Allá del Boxeo">
+<h1>Más Allá del Boxeo</h1><p>Encuéntranos en redes</p>
+<nav class="links" aria-label="Redes sociales">
+<a class="social" href="https://www.facebook.com/share/1EQCgrLWJ2/?mibextid=wwXIfr"><span class="mark fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.8l.4-3H14V8c0-.9.3-1.5 1.6-1.5h1.7V3.8c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8z"/></svg></span><strong>Facebook</strong><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="social" href="https://www.instagram.com/masalla_delboxeo/"><span class="mark ig"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><strong>Instagram</strong><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="social" href="https://www.tiktok.com/@masalladelboxeo"><span class="mark tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.2 2.4 1.7 4 4 4.4v3a8 8 0 0 1-4-1.4v7a5.5 5.5 0 1 1-5.5-5.5v3a2.5 2.5 0 1 0 2.5 2.5z"/></svg></span><strong>TikTok</strong><span class="arrow" aria-hidden="true">↗</span></a>
+</nav><div class="footer"><button class="toggle" id="toggle" type="button" hidden>Reproducir fondo</button></div>
+</section></main>
+<script>
+const v=document.getElementById('bg'), b=document.getElementById('toggle'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function sync(){b.textContent=v.paused?'Reproducir fondo':'Pausar fondo';}
+async function start(){if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=true;try{await v.play();}catch(e){}sync();}
+b.hidden=false;b.addEventListener('click',()=>{if(v.paused)start();else v.pause();});v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('error',()=>{b.hidden=true;v.style.display='none';});if(!reduced.matches&&!navigator.connection?.saveData)start();reduced.addEventListener?.('change',e=>{if(e.matches)v.pause();});
+</script>
+</body></html>
